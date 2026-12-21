@@ -1,0 +1,32 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int c30 = 0, c50 = 0, c100 = 0;
+        int revenue = 0;
+
+        for (int i = 0; i < n; i++) {
+            int hours = sc.nextInt();
+
+            if (hours <= 2) {
+                c30++;
+                revenue += 30;
+            }
+            else if (hours <= 5) {
+                c50++;
+                revenue += 50;
+            }
+            else {
+                c100++;
+                revenue += 100;
+            }
+        }
+
+        System.out.println(c30 + " " + c50 + " " + c100);
+        System.out.println(revenue);
+    }
+}
