@@ -1,0 +1,31 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String s = sc.next();
+
+        boolean[] seen = new boolean[26];
+
+        StringBuilder result = new StringBuilder();
+
+        int removed = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+
+            char ch = s.charAt(i);
+
+            if (!seen[ch - 'a']) {
+                seen[ch - 'a'] = true;
+                result.append(ch);
+            }
+            else {
+                removed++;
+            }
+        }
+
+        System.out.println(result);
+        System.out.println(removed);
+    }
+}
