@@ -1,0 +1,93 @@
+import java.util.*;
+
+class Candidate {
+String candidateName;
+double finalScore;
+
+Candidate(String candidateName, double finalScore) {
+    this.candidateName = candidateName;
+    this.finalScore = finalScore;
+}
+
+}
+
+class RecruitmentEvaluator {
+
+// Technical only
+double evaluate(int technical) {
+    return technical;
+}
+// Technical + Communication
+double evaluate(int technical, int communication) {
+    return (technical * 0.70) + (communication * 0.30);
+}
+// Technical + Communication + Practical
+double evaluate(int technical, int communication, int practical) {
+    return (technical * 0.50) +
+           (communication * 0.20) +
+           (practical * 0.30);
+}
+// Group assessment
+double evaluate(Candidate[] candidates) {
+    double total = 0;
+    for (int i = 0; i < candidates.length; i++) {
+        total += candidates[i].finalScore;
+    }
+    return total / candidates.length;
+}
+// Determine recruitment status
+String determineStatus(double score) {
+    if (score >= 85) {
+        return "Excellent";
+    }
+    else if (score >= 70) {
+        return "Selected";
+    }
+    else if (score >= 50) {
+        return "Waiting List";
+    }
+    else {
+        return "Rejected";
+    }
+}
+
+}
+
+public class Main {
+
+public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    RecruitmentEvaluator obj = new RecruitmentEvaluator();
+    int T = sc.nextInt();
+    double score = 0;
+    if (T == 1) {
+        int technical = sc.nextInt();
+        score = obj.evaluate(technical);
+    }
+    else if (T == 2) {
+        int technical = sc.nextInt();
+        int communication = sc.nextInt();
+        score = obj.evaluate(technical, communication);
+    }
+    else if (T == 3) {
+        int technical = sc.nextInt();
+        int communication = sc.nextInt();
+        int practical = sc.nextInt();
+        score = obj.evaluate(technical, communication, practical);
+    }
+    else if (T == 4) {
+        int N = sc.nextInt();
+        Candidate[] candidates = new Candidate[N];
+        for (int i = 0; i < N; i++) {
+            String name = sc.next();
+            double finalScore = sc.nextDouble();
+            candidates[i] = new Candidate(name, finalScore);
+        }
+        score = obj.evaluate(candidates);
+    }
+    System.out.printf("%.2f%n", score);
+    System.out.println(obj.determineStatus(score));
+    sc.close();
+}
+
+}
