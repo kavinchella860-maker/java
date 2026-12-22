@@ -1,0 +1,137 @@
+import java.util.*;
+
+class Warehouse {
+
+    private int capacity;
+    private int currentStock;
+    private int successfulDeliveries;
+    private int rejectedDeliveries;
+
+    Warehouse(int capacity, int currentStock) {
+        this.capacity = capacity;
+        this.currentStock = currentStock;
+        this.successfulDeliveries = 0;
+        this.rejectedDeliveries = 0;
+    }
+
+    // Type 1: Individual products
+    boolean addStock(int quantity) {
+
+        if ((long) currentStock + quantity <= capacity) {
+            currentStock += quantity;
+            successfulDeliveries++;
+            return true;
+        }
+
+        rejectedDeliveries++;
+        return false;
+    }
+
+    // Type 2: Equal-sized boxes
+    boolean addStock(int boxes, int productsPerBox) {
+
+        long total = (long) boxes * productsPerBox;
+
+        if ((long) currentStock + total <= capacity) {
+            currentStock += (int) total;
+            successfulDeliveries++;
+            return true;
+        }
+
+        rejectedDeliveries++;
+        return false;
+    }
+
+    // Type 3: Different quantities
+    boolean addStock(int[] quantities) {
+
+        long total = 0;
+
+        for (int q : quantities) {
+            total += q;
+        }
+
+        if ((long) currentStock + total <= capacity) {
+            currentStock += (int) total;
+            successfulDeliveries++;
+            return true;
+        }
+
+        rejectedDeliveries++;
+        return false;
+    }
+
+    // Available storage space
+    int getAvailableSpace() {
+        return capacity - currentStock;
+    }
+
+    // Display final summary
+    void displaySummary() {
+
+        System.out.println(currentStock);
+        System.out.println(getAvailableSpace());
+
+        System.out.println(successfulDeliveries + " " + rejectedDeliveries);
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int capacity = sc.nextInt();
+        int currentStock = sc.nextInt();
+
+        Warehouse warehouse = new Warehouse(capacity, currentStock);
+
+        int N = sc.nextInt();
+
+        for (int i = 0; i < N; i++) {
+
+            int type = sc.nextInt();
+
+            boolean result = false;
+
+            if (type == 1) {
+
+                int quantity = sc.nextInt();
+
+                result = warehouse.addStock(quantity);
+            }
+
+            else if (type == 2) {
+
+                int boxes = sc.nextInt();
+                int productsPerBox = sc.nextInt();
+
+                result = warehouse.addStock(boxes, productsPerBox);
+            }
+
+            else if (type == 3) {
+
+                int K = sc.nextInt();
+
+                int[] quantities = new int[K];
+
+                for (int j = 0; j < K; j++) {
+                    quantities[j] = sc.nextInt();
+                }
+
+                result = warehouse.addStock(quantities);
+            }
+
+            if (result) {
+                System.out.println("Accepted");
+            } else {
+                System.out.println("Rejected");
+            }
+        }
+
+        warehouse.displaySummary();
+
+        sc.close();
+    }
+}
